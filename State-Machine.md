@@ -5,7 +5,7 @@ Each robot is assigned a role upon initialization. They are either an `explorer`
 
 The job of the state machine is to define the functions for each state and handle transitions between states. This relationship can be shown most easily with a graph.
 
-![State Machine](https://user-images.githubusercontent.com/20875599/158003469-a41dc5d0-d712-4321-b6a3-4d6f15fabec7.png)
+![State Machine](https://user-images.githubusercontent.com/20875599/158003572-61e8534a-169f-463f-8b51-b57b8f78d583.png)
 
 
 
