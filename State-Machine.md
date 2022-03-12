@@ -3,37 +3,12 @@ The goal of the robot swarm is mapping an indoor environment whilst periodically
 
 Each robot is assigned a role upon initialization. They are either an `explorer`: in charge of frontier exploration, or a `relay`: dumping data-dumping after each meeting. There are no constraints on the number of robots assigned to each role, as long as there exists at least one explorer and one relay in the swarm.
 
-## States
-At a high level, below are the following states a robot may have:
+The job of the state machine is to define the functions for each state and handle transitions between states. This relationship can be shown most easily with a graph.
 
-- Idle
-- Travel
-- Data-Dump | Relay Only
-- Meet
-- Explore
+![State Machine](https://user-images.githubusercontent.com/20875599/158003469-a41dc5d0-d712-4321-b6a3-4d6f15fabec7.png)
 
-The job of the state machine is to define the functions for each state and manage when transitions occur between states. Each state has three functions, triggered in the following order:
 
-1. start
-2. activate
-3. stop
 
-These functions initiate state-specific logic, for example:
-```
-Explore.start -> look for the next frontier point
-Explore.activate -> navigate to the the point
-Explore.stop -> update list of frontiers
-```
-However, all state-specific logic may only be delegated, not implemented, within the state machine. Utilizing service requests, external nodes should handle the specific tasks required for each state function.
-
-## Transition
-The ordering of states depends on the role of the robot.
-
-#### Explorer
-`Travel, Explore, Travel, Meet`
-
-#### Relay
-`Travel, Meet, Travel, Data-Dump`
 
 
 
